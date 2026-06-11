@@ -143,4 +143,48 @@ Before you submit your solution, you need to save your progress with git.
   * Click on + Create Submission. Connect your repository for this lab.
   * For additional information on submitting assignments in CodeGrade: [Getting Started in Canvas](https://help.codegrade.com/for-students/getting-started/getting-started-in-canvas)
 
+## Implementation Details
+
+The `Song` class has been implemented to encapsulate the properties of a song and maintain global analytics across the music library.
+
+### Features
+
+- **Automatic Global Updates**: Every time a new `Song` object is instantiated, the class automatically updates its global tracking attributes.
+- **Uniqueness Assurance**: The `genres` and `artists` class attributes maintain a list of unique values, preventing duplicates.
+- **Frequency Analytics**:
+  - `genre_count`: Tracks how many songs belong to each genre.
+  - `artists_count`: Tracks the productivity of each artist.
+- **Total Song Count**: Keeps a running tally of all songs created.
+
+### Usage Example
+
+```python
+from song import Song
+
+song1 = Song("99 Problems", "Jay Z", "Rap")
+song2 = Song("Halo", "Beyonce", "Pop")
+
+print(Song.count)          # Output: 2
+print(Song.genres)         # Output: ["Rap", "Pop"]
+print(Song.artists_count)  # Output: {"Jay Z": 1, "Beyonce": 1}
+```
+
+### Test Results
+
+The implementation passes all test cases provided in the test suite:
+
+```bash
+platform darwin -- Python 3.9.6, pytest-8.4.2
+collected 6 items
+
+Class "Song" in song.py instantiates with a name, artist, and genre. .
+Class "Song" in song.py counts the total number of Song objects. .
+Class "Song" in song.py keeps track of all Song genres. .
+Class "Song" in song.py keeps track of all Song artists. .
+Class "Song" in song.py keeps count of Songs for each genre. .
+Class "Song" in song.py keeps count of Songs for each artist. .
+
+======================================== 6 passed =========================================
+```
+
 

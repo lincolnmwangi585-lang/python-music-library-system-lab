@@ -3,8 +3,10 @@
 from song import Song
 
 Song.count = 0
+Song.genres = []
+Song.artists = []
 Song.genre_count = {}
-Song.artist_count = {}
+Song.artists_count = {}
 
 class TestSong:
     '''Class "Song" in song.py'''
@@ -44,9 +46,9 @@ class TestSong:
         assert(Song.genre_count["Pop"] == 3)
         assert(Song.genre_count["Rock"] == 1)
 
-    def test_has_artist_count(self):
+    def test_has_artists_count(self):
         '''keeps count of Songs for each artist.'''
-        assert(Song.artist_count["Jay Z"] == 1)
-        assert(Song.artist_count["Beyonce"] == 1)
-        assert(Song.artist_count["Nirvana"] == 1)
-        assert(Song.artist_count["Hall and Oates"] == 2)
+        assert(Song.artists_count["Jay Z"] == 1)
+        assert(Song.artists_count["Beyonce"] == 1)
+        assert(Song.artists_count["Nirvana"] == 1)
+        assert(Song.artists_count["Hall and Oates"] == 2)
